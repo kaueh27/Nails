@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agendamento Simples</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #ec4899; /* rosa */
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      max-width: 600px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, button {
+      background: #ec4899;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #db2777;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #fdf2f8;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .remove {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      width: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Alice.nails</h1>
+    <p>Faça seu agendamento de forma simples</p>
+  </header>
+
+  <main>
+    <h2>Novo Agendamento</h2>
+
+    <label for="nome">Nome</label>
+    <input type="text" id="nome" placeholder="" />
+
+    <label for="data">Data</label>
+    <input type="date" id="data" />
+
+    <label for="hora">Hora</label>
+    <input type="time" id="hora" />
+
+    <button onclick="adicionarAgendamento()">Agendar</button>
+
+    <h2 style="margin-top:30px">Agendamentos</h2>
+    <ul id="lista"></ul>
+  </main>
+
+  <script>
+    const lista = document.getElementById('lista');
+
+    function carregarAgendamentos() {
+      const agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+      lista.innerHTML = '';
+      agendamentos.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <strong>${item.nome}</strong>
+          <small>📅 ${item.data} ⏰ ${item.hora}</small>
+          <button class="remove" onclick="removerAgendamento(${index})">Remover</button>
+        `;
+        lista.appendChild(li);
+      });
+    }
+
+    function adicionarAgendamento() {
+      const nome = document.getElementById('nome').value;
+      const data = document.getElementById('data').value;
+      const hora = document.getElementById('hora').value;
+
+      if (!nome || !data || !hora) {
+        alert('Preencha todos os campos');
+        return;
+      }
+
+      const agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+      agendamentos.push({ nome, data, hora });
+      localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+
+      document.getElementById('nome').value = '';
+      document.getElementById('data').value = '';
+      document.getElementById('hora').value = '';
+
+      carregarAgendamentos();
+    }
+
+    function removerAgendamento(index) {
+      const agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+      agendamentos.splice(index, 1);
+      localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+      carregarAgendamentos();
+    }
+
+    carregarAgendamentos();
+  </script>
+</body>
+</html>
